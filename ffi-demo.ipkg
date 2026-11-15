@@ -1,0 +1,14 @@
+package ffi-demo
+
+sourcedir = "src"
+main = Main
+executable = ffi-demo
+
+-- JVM classes to generate Idris bindings for. Each Java package becomes an Idris module
+-- (org/apache/commons/lang3 -> Org.Apache.Commons.Lang3, java/util -> Java.Util) under
+-- build/jvm-ffi; only the members referenced from src/ are emitted.
+jvmimports = "org/apache/commons/lang3/StringUtils, java/util/ArrayList, java/util/HashMap"
+
+-- Where to find non-JDK classes when building without Maven, e.g.
+--   jvmclasspath = "lib/commons-lang3-3.8.1.jar"
+-- Under Maven the plugin passes the resolved dependency classpath instead, which wins.
