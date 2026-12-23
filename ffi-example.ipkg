@@ -1,8 +1,8 @@
-package auto-ffi-sample
+package ffi-example
 
 sourcedir = "src"
 main = Main
-executable = auto-ffi-sample
+executable = ffi-example
 
 -- JVM classes to generate Idris bindings for. Each Java package becomes an Idris module
 -- (org/apache/commons/lang3 -> Org.Apache.Commons.Lang3, java/util -> Java.Util) under

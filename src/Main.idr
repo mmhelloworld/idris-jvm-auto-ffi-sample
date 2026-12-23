@@ -1,6 +1,6 @@
 module Main
 
--- Both modules are generated at build time from the classes named in auto-ffi-sample.ipkg.
+-- Both modules are generated at build time from the classes named in ffi-example.ipkg.
 import Org.Apache.Commons.Lang3
 import Java.Util
 

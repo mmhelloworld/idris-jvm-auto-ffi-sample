@@ -5,14 +5,14 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>io.github.mmhelloworld</groupId>
-    <artifactId>idris-jvm-auto-ffi-sample</artifactId>
+    <artifactId>idris-jvm-ffi-example</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
-    <name>Idris JVM Automated FFI Sample</name>
+    <name>Idris JVM FFI Example</name>
     <description>
         Calls Java libraries from Idris with bindings generated at build time from the classes named
-        in auto-ffi-sample.ipkg (jvmimports). No %foreign declarations are written by hand.
+        in ffi-example.ipkg (jvmimports). No %foreign declarations are written by hand.
     </description>
 
     <properties>
@@ -45,7 +45,7 @@
                 <executions>
                     <execution>
                         <goals>
-                            <!-- builds auto-ffi-sample.ipkg; the plugin passes the resolved dependency
+                            <!-- builds ffi-example.ipkg; the plugin passes the resolved dependency
                                  classpath to the compiler so jvmimports can reflect commons-lang3 -->
                             <goal>compile</goal>
                         </goals>
