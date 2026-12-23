@@ -1,4 +1,4 @@
-# Idris JVM FFI generator demo
+# Idris JVM Automated FFI Sample
 
 A Maven project that calls Java from Idris without writing a single `%foreign` declaration.
 The classes to import are listed once, in the package file:
@@ -61,8 +61,8 @@ The same package file builds standalone if it says where the jar is:
 jvmclasspath = "lib/commons-lang3-3.18.0.jar"
 ```
 
-then `idris2 --build ffi-demo.ipkg` and run with the jar on the runtime classpath:
-`IDRIS2_JVM_CLASSPATH=lib/commons-lang3-3.18.0.jar ./build/exec/ffi-demo`.
+then `idris2 --build auto-ffi-sample.ipkg` and run with the jar on the runtime classpath:
+`IDRIS2_JVM_CLASSPATH=lib/commons-lang3-3.18.0.jar ./build/exec/auto-ffi-sample`.
 
 ## Requirements
 
