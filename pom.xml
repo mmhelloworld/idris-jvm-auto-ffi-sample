@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.github.mmhelloworld</groupId>
+    <artifactId>idris-jvm-auto-ffi-sample</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>Idris JVM Automated FFI Sample</name>
+    <description>
+        Calls Java libraries from Idris with bindings generated at build time from the classes named
+        in auto-ffi-sample.ipkg (jvmimports). No %foreign declarations are written by hand.
+    </description>
+
+    <properties>
+        <idris.version>0.8.8</idris.version>
+        <idris-maven-plugin.version>0.1.0</idris-maven-plugin.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- The Idris compiler version is derived from this runtime dependency. -->
+        <dependency>
+            <groupId>io.github.mmhelloworld</groupId>
+            <artifactId>idris-jvm-runtime</artifactId>
+            <version>${idris.version}</version>
+        </dependency>
+        <!-- A plain Java library: its classes are imported from Idris via jvmimports. -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.18.0</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>io.github.mmhelloworld</groupId>
+                <artifactId>idris-maven-plugin</artifactId>
+                <version>${idris-maven-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <!-- builds auto-ffi-sample.ipkg; the plugin passes the resolved dependency
+                                 classpath to the compiler so jvmimports can reflect commons-lang3 -->
+                            <goal>compile</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
