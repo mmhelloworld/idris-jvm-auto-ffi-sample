@@ -49,7 +49,7 @@ members referenced from `src/` are generated, so the module stays small.
 The generator only emits what the source references, so to discover a class's API first:
 
 ```sh
-idris2 --jvm-classpath ~/.m2/repository/org/apache/commons/commons-lang3/3.8.1/commons-lang3-3.8.1.jar \
+idris2 --jvm-classpath ~/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar \
        --jvm-ffi-list org/apache/commons/lang3/StringUtils
 ```
 
@@ -58,17 +58,16 @@ idris2 --jvm-classpath ~/.m2/repository/org/apache/commons/commons-lang3/3.8.1/c
 The same package file builds standalone if it says where the jar is:
 
 ```
-jvmclasspath = "lib/commons-lang3-3.8.1.jar"
+jvmclasspath = "lib/commons-lang3-3.18.0.jar"
 ```
 
 then `idris2 --build ffi-demo.ipkg` and run with the jar on the runtime classpath:
-`IDRIS2_JVM_CLASSPATH=lib/commons-lang3-3.8.1.jar ./build/exec/ffi-demo`.
+`IDRIS2_JVM_CLASSPATH=lib/commons-lang3-3.18.0.jar ./build/exec/ffi-demo`.
 
 ## Requirements
 
-An Idris JVM compiler with `jvmimports` support (0.8.7-SNAPSHOT or later) and the
-`idris-maven-plugin` 0.1.0-SNAPSHOT, both resolved from the local Maven repository until they
-are released. To point at a locally built compiler instead:
+Java 21 or later and Maven 3.9 or later. The build uses Idris JVM 0.8.8 and `idris-maven-plugin`
+0.1.0, both from Maven Central, so no Idris compiler has to be installed. To point at a locally built compiler instead:
 
 ```sh
 mvn -Didris.executable=/path/to/idris-jvm/build/exec/idris2 compile

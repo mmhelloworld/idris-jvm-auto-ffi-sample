@@ -10,5 +10,5 @@ executable = ffi-demo
 jvmimports = "org/apache/commons/lang3/StringUtils, java/util/ArrayList, java/util/HashMap"
 
 -- Where to find non-JDK classes when building without Maven, e.g.
---   jvmclasspath = "lib/commons-lang3-3.8.1.jar"
+--   jvmclasspath = "lib/commons-lang3-3.18.0.jar"
 -- Under Maven the plugin passes the resolved dependency classpath instead, which wins.
